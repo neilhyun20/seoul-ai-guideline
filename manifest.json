@@ -1,0 +1,17 @@
+{
+  "name": "AI·에듀테크 공교육 교사 업무 가이드",
+  "short_name": "AI교육가이드",
+  "description": "서울특별시교육청 AI·에듀테크 공교육 도입 및 활용 가이드라인 v1.0 현장 업무 참조 앱",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#FBF9F5",
+  "theme_color": "#E8921F",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

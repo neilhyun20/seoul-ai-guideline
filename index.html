@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI·에듀테크 교사 업무 가이드 | 서울특별시교육청 가이드라인 v1.0</title>
+  <meta name="description" content="서울특별시교육청 AI·에듀테크 공교육 도입 및 활용 가이드라인 v1.0을 학교 교사가 수업·평가·학운위·행정 업무에서 빠르게 참조할 수 있는 웹 앱" />
+  <meta name="theme-color" content="#E8921F" />
+  <link rel="icon" type="image/svg+xml" href="./icon.svg" />
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Left Sidebar (Desktop) / Drawer (Mobile) -->
+    <aside class="sidebar" id="sidebar" aria-label="주 메뉴">
+      <div class="sidebar-header">
+        <a href="#home" class="brand" data-nav="home">
+          <img src="./icon.svg" alt="" class="brand-icon" width="36" height="36" />
+          <div class="brand-text">
+            <span class="brand-org">서울특별시교육청 v1.0</span>
+            <strong class="brand-title">AI·에듀테크 업무 가이드</strong>
+          </div>
+        </a>
+        <button class="icon-btn mobile-only" id="closeSidebarBtn" aria-label="메뉴 닫기">✕</button>
+      </div>
+
+      <div class="sidebar-level-box">
+        <span class="sidebar-section-label">내 학교급 맞춤 보기</span>
+        <div class="level-switcher" role="group" aria-label="학교급 선택">
+          <button class="level-btn" data-level="elementary">초등</button>
+          <button class="level-btn" data-level="middle">중등</button>
+          <button class="level-btn" data-level="high">고등</button>
+        </div>
+      </div>
+
+      <nav class="sidebar-nav">
+        <span class="sidebar-section-label">업무 메뉴</span>
+        <a href="#home" class="nav-item" data-nav="home">
+          <span class="nav-icon" aria-hidden="true">🏠</span>
+          <span class="nav-label">홈 · 업무 바로가기</span>
+        </a>
+        <a href="#adoption" class="nav-item" data-nav="adoption">
+          <span class="nav-icon" aria-hidden="true">🧭</span>
+          <span class="nav-label">도입 · 학운위 절차</span>
+        </a>
+        <a href="#practice" class="nav-item" data-nav="practice">
+          <span class="nav-icon" aria-hidden="true">📚</span>
+          <span class="nav-label">수업 · 평가 · 행정 실무</span>
+        </a>
+        <a href="#checklist" class="nav-item" data-nav="checklist">
+          <span class="nav-icon" aria-hidden="true">✅</span>
+          <span class="nav-label">자가점검 체크리스트</span>
+        </a>
+        <a href="#templates" class="nav-item" data-nav="templates">
+          <span class="nav-icon" aria-hidden="true">📋</span>
+          <span class="nav-label">안내문 · 문구 복사</span>
+        </a>
+        <a href="#safety" class="nav-item" data-nav="safety">
+          <span class="nav-icon" aria-hidden="true">🛡️</span>
+          <span class="nav-label">위험 대응 · AI 비교</span>
+        </a>
+        <a href="#glossary" class="nav-item" data-nav="glossary">
+          <span class="nav-icon" aria-hidden="true">📖</span>
+          <span class="nav-label">용어 · 가치 · 법령</span>
+        </a>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="sidebar-meta-card">
+          <div class="meta-title">기준 문서</div>
+          <div class="meta-desc">AI·에듀테크 공교육 도입 및 활용 가이드라인 v1.0 (2026.02)</div>
+          <a href="https://edzip.kr" target="_blank" rel="noopener noreferrer" class="meta-link">에듀집(edzip.kr) 열기 ↗</a>
+        </div>
+      </div>
+    </aside>
+
+    <div class="sidebar-backdrop" id="sidebarBackdrop"></div>
+
+    <!-- Main Workspace -->
+    <div class="main-wrap">
+      <!-- Top Sticky Header -->
+      <header class="topbar">
+        <div class="topbar-left">
+          <button class="icon-btn mobile-only" id="openSidebarBtn" aria-label="메뉴 열기">☰</button>
+          <div class="search-box">
+            <span class="search-icon" aria-hidden="true">🔍</span>
+            <input
+              type="search"
+              id="globalSearch"
+              placeholder="업무 키워드 검색 (예: 학운위, 만 14세, 생기부, 할루시네이션, 바이브코딩...)"
+              autocomplete="off"
+              aria-label="가이드라인 통합 검색"
+            />
+            <button class="search-clear" id="searchClearBtn" hidden aria-label="검색어 지우기">✕</button>
+          </div>
+        </div>
+
+        <div class="topbar-right">
+          <div class="topbar-level-pill" id="topbarLevelIndicator" title="현재 선택된 학교급">
+            <span class="dot"></span>
+            <span id="topbarLevelLabel">초등학교</span>
+          </div>
+          <button class="btn btn-outline btn-sm print-hide" id="printBtn" title="현재 화면 인쇄 또는 PDF 저장">
+            🖨️ <span class="hide-xs">인쇄</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- Search Results Overlay Panel -->
+      <section class="search-results-panel" id="searchResultsPanel" hidden aria-live="polite"></section>
+
+      <!-- Dynamic Main Content -->
+      <main class="content" id="appContent" tabindex="-1"></main>
+
+      <footer class="app-footer">
+        <p>
+          본 웹 앱은 <strong>서울특별시교육청 창의미래교육과 『AI·에듀테크 공교육 도입 및 활용 가이드라인 v1.0』(2026년 2월)</strong>의 내용을 학교 교원의 현장 업무 참조용으로 재구성한 자료입니다.
+          각 항목의 <code>p.XX</code> 표기는 원본 PDF 쪽수를 의미합니다.
+        </p>
+      </footer>
+    </div>
+  </div>
+
+  <!-- Mobile Bottom Quick Tab Bar -->
+  <nav class="mobile-tabbar" aria-label="모바일 하단 메뉴">
+    <a href="#home" class="tab-item" data-nav="home">
+      <span>🏠</span><span>홈</span>
+    </a>
+    <a href="#adoption" class="tab-item" data-nav="adoption">
+      <span>🧭</span><span>도입</span>
+    </a>
+    <a href="#practice" class="tab-item" data-nav="practice">
+      <span>📚</span><span>실무</span>
+    </a>
+    <a href="#checklist" class="tab-item" data-nav="checklist">
+      <span>✅</span><span>점검</span>
+    </a>
+    <a href="#templates" class="tab-item" data-nav="templates">
+      <span>📋</span><span>안내문</span>
+    </a>
+  </nav>
+
+  <!-- Toast Notification -->
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="./data.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>
